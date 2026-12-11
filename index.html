@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE AI | اصنع لعبتك وموقعك بالذكاء الاصطناعي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+            <span>FORGE<span class="highlight">AI</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#studio">استوديو الذكاء الاصطناعي</a></li>
+            <li><a href="#addons">الإضافات والمحركات</a></li>
+            <li><a href="#pricing">الباقات والأسعار</a></li>
+        </ul>
+        <div class="nav-actions">
+            <span id="userStatus" class="user-badge hidden"></span>
+            <button id="openAuthBtn" class="btn-primary">تسجيل الدخول / ابدأ مجاناً</button>
+        </div>
+    </nav>
+
+    <!-- القسم الترحيبي (Hero) -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">الجيل الجديد من تطوير الألعاب والمواقع 3D</div>
+            <h1>حوّل خيالك إلى <span class="highlight">لعبة 3D عالم مفتوح</span> أو موقع متكامل بضغطة زر</h1>
+            <p>اكتب فكرة لعبتك (مثل قراند، ألعاب سوني، ألعاب ستيم) وسيقوم الذكاء الاصطناعي ببناء الكود، إضافة الفيزياء، وتجهيز ملف التشغيل <strong>EXE</strong> فوراً.</p>
+            <div class="hero-buttons">
+                <a href="#studio" class="btn-primary btn-large"><i class="fa-solid fa-wand-magic-sparkles"></i> ابدأ البناء الآن</a>
+                <a href="#pricing" class="btn-outline btn-large">جرّب مجاناً ليوم واحد</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- استوديو الذكاء الاصطناعي -->
+    <section id="studio" class="studio-section">
+        <div class="section-header">
+            <h2>استوديو <span class="highlight">FORGE AI</span> التفاعلي</h2>
+            <p>اختر نوع المشروع، لغة البرمجة، وأضف المميزات التي تريدها</p>
+        </div>
+
+        <div class="studio-container">
+            <!-- لوحة التحكم -->
+            <div class="control-panel">
+                <label>1. نوع المشروع:</label>
+                <div class="selector-grid" id="projectType">
+                    <button class="select-btn active" data-type="لعبة 3D عالم مفتوح (مثل GTA)"><i class="fa-solid fa-car"></i> عالم مفتوح 3D</button>
+                    <button class="select-btn" data-type="لعبة Steam PC احترافية"><i class="fa-brands fa-steam"></i> لعبة Steam</button>
+                    <button class="select-btn" data-type="لعبة كونسول (PlayStation)"><i class="fa-brands fa-playstation"></i> لعبة سوني</button>
+                    <button class="select-btn" data-type="موقع ويب متكامل"><i class="fa-solid fa-globe"></i> موقع ويب</button>
+                </div>
+
+                <label>2. لغة البرمجة / المحرك:</label>
+                <div class="selector-grid" id="codeLang">
+                    <button class="select-btn active" data-lang="C++ (Unreal Engine 5)">C++ / Unreal</button>
+                    <button class="select-btn" data-lang="C# (Unity 3D)">C# / Unity</button>
+                    <button class="select-btn" data-lang="Python (Pygame / Panda3D)">Python</button>
+                    <button class="select-btn" data-lang="HTML / CSS / JS">Web Stack</button>
+                </div>
+
+                <label>3. إضافات سريعة (Add-ons):</label>
+                <div class="addons-tags" id="quickAddons">
+                    <span class="tag" data-addon="فيزياء قيادة السيارات">+ فيزياء سيارات</span>
+                    <span class="tag" data-addon="نظام أسلحة وتصويب">+ نظام أسلحة</span>
+                    <span class="tag" data-addon="ذكاء اصطناعي للشرطة والمرور">+ شرطة ومرور</span>
+                    <span class="tag" data-addon="لعب جماعي أونلاين">+ أونلاين Multiplayer</span>
+                    <span class="tag" data-addon="جرافيكس Ray Tracing">+ جرافيكس واقعي</span>
+                </div>
+
+                <label>4. اوصف فكرتك بالتفصيل:</label>
+                <textarea id="promptInput" rows="4" placeholder="مثال: ابي لعبة عالم مفتوح في مدينة حديثة، فيها سيارات رياضية، نظام مهام، وتدعم يد السوني والبي سي..."></textarea>
+
+                <button id="generateBtn" class="btn-primary btn-full">
+                    <i class="fa-solid fa-microchip"></i> توليد اللعبة والكود الآن
+                </button>
+            </div>
+
+            <!-- شاشة المخرجات والكود -->
+            <div class="output-panel">
+                <div class="output-header">
+                    <div class="tabs">
+                        <span class="tab active"><i class="fa-solid fa-code"></i> الكود المصدري المولّد</span>
+                    </div>
+                    <div class="output-actions">
+                        <button id="copyCodeBtn" class="btn-small" title="نسخ الكود"><i class="fa-regular fa-copy"></i> نسخ</button>
+                        <button id="downloadCodeBtn" class="btn-small" title="تحميل ملف الكود"><i class="fa-solid fa-file-code"></i> تحميل الكود</button>
+                        <button id="downloadExeBtn" class="btn-small btn-exe" title="بناء وتحميل ملف التشغيل"><i class="fa-solid fa-box-archive"></i> تصدير EXE</button>
+                    </div>
+                </div>
+
+                <div class="code-window" dir="ltr">
+                    <pre id="codeOutput"><code>// مرحباً بك في FORGE AI!
+// اكتب فكرة لعبتك أو موقعك في القائمة المجاورة واضغط على "توليد اللعبة والكود الآن"
+// سيقوم النظام ببناء الهيكل البرمجي الكامل وتجهيز ملفات التشغيل...</code></pre>
+                </div>
+
+                <div id="buildStatus" class="build-status hidden">
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    <span id="statusText">جاري المعالجة...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإضافات -->
+    <section id="addons" class="features-section">
+        <div class="section-header">
+            <h2>قدرات <span class="highlight">لا محدودة</span> للمطورين</h2>
+            <p>كل الأدوات التي تحتاجها لإطلاق مشروعك في مكان واحد</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-cubes"></i>
+                <h3>بناء عوالم 3D مفتوحة</h3>
+                <p>توليد خرائط، مباني، شوارع، وإضاءة واقعية جاهزة للتصدير المباشر لمحركات الألعاب.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-file-export"></i>
+                <h3>تصدير مباشر بصيغة EXE</h3>
+                <p>لا حاجة لتعقيدات التجميع؛ حوّل مشروعك إلى ملف تنفيذي جاهز للرفع على Steam.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-layer-group"></i>
+                <h3>دعم جميع لغات البرمجة</h3>
+                <p>سواء كنت تفضل C++، C#، Python، Lua أو لغات الويب، الذكاء الاصطناعي يكتبها لك بنظافة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الباقات والأسعار -->
+    <section id="pricing" class="pricing-section">
+        <div class="section-header">
+            <h2>باقات <span class="highlight">الاشتراك</span></h2>
+            <p>اختر الخطة المناسبة لك — لا توجد أي رسوم خفية</p>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- الباقة اليومية المجانية -->
+            <div class="price-card">
+                <div class="plan-name">التجربة السريعة</div>
+                <div class="price">$0 <span>/ يوم واحد فقط</span></div>
+                <p class="plan-desc">جرّب قوة الذكاء الاصطناعي مجاناً لمدة 24 ساعة.</p>
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> توليد الأكواد البرمجية</li>
+                    <li><i class="fa-solid fa-check"></i> بناء نماذج أولية للألعاب</li>
+                    <li><i class="fa-solid fa-check"></i> تحميل الكود المصدري</li>
+                    <li class="disabled"><i class="fa-solid fa-xmark"></i> تصدير ملفات EXE نهائية</li>
+                </ul>
+                <button class="btn-outline btn-full select-plan" data-plan="التجربة المجانية (يوم واحد)">ابدأ التجربة المجانية</button>
+            </div>
+
+            <!-- الباقة الشهرية -->
+            <div class="price-card">
+                <div class="plan-name">اشتراك المطور الشهري</div>
+                <div class="price">$12 <span>/ شهرياً</span></div>
+                <p class="plan-desc">مثالي للمشاريع المستمرة وبناء الألعاب والمواقع.</p>
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> توليد غير محدود للألعاب والمواقع</li>
+                    <li><i class="fa-solid fa-check"></i> تصدير ملفات EXE وحزم Steam</li>
+                    <li><i class="fa-solid fa-check"></i> الوصول لجميع الإضافات (Add-ons)</li>
+                    <li><i class="fa-solid fa-check"></i> دعم فني سريع</li>
+                </ul>
+                <button class="btn-primary btn-full select-plan" data-plan="الباقة الشهرية ($12)">اشترك شهرياً</button>
+            </div>
+
+            <!-- الباقة السنوية -->
+            <div class="price-card popular">
+                <div class="popular-badge">الأكثر توفيراً (وفر 50%)</div>
+                <div class="plan-name">اشتراك الاستوديو السنوي</div>
+                <div class="price">$70 <span>/ سنوياً</span></div>
+                <p class="plan-desc">قوة كاملة طوال العام لبناء أضخم ألعاب العالم المفتوح.</p>
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> كل مميزات الباقة الشهرية</li>
+                    <li><i class="fa-solid fa-check"></i> تصدير غير محدود لـ Steam و Console</li>
+                    <li><i class="fa-solid fa-check"></i> أولوية في سرعة معالجة الـ 3D</li>
+                    <li><i class="fa-solid fa-check"></i> تحديثات محركات الألعاب مجاناً</li>
+                </ul>
+                <button class="btn-primary btn-full select-plan" data-plan="الباقة السنوية ($70)">اشترك سنوياً الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تسجيل الدخول (Modal) -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h3>تسجيل الدخول إلى <span class="highlight">FORGE AI</span></h3>
+            <p>اختر طريقة الدخول المفضلة لديك لحفظ مشاريعك</p>
+
+            <div class="social-login-buttons">
+                <button class="social-btn google" onclick="loginWith('Google')"><i class="fa-brands fa-google"></i> المتابعة باستخدام Google</button>
+                <button class="social-btn steam" onclick="loginWith('Steam')"><i class="fa-brands fa-steam"></i> المتابعة باستخدام Steam</button>
+                <button class="social-btn discord" onclick="loginWith('Discord')"><i class="fa-brands fa-discord"></i> المتابعة باستخدام Discord</button>
+            </div>
+
+            <div class="divider"><span>أو عبر رقم الهاتف</span></div>
+
+            <div class="phone-login">
+                <input type="tel" id="phoneInput" placeholder="أدخل رقم الهاتف (مثال: 965XXXXXXX+)" dir="ltr">
+                <button class="btn-primary btn-full" onclick="loginWithPhone()">إرسال رمز الدخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2026 FORGE AI - جميع الحقوق محفوظة. منصة صناعة الألعاب والمواقع بالذكاء الاصطناعي.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
